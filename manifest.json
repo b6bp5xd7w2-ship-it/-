@@ -1,0 +1,24 @@
+{
+  "name": "管道重量计算器",
+  "short_name": "管道计算器",
+  "description": "专业的管道重量和价格计算工具",
+  "start_url": "./管道计算器.html",
+  "display": "standalone",
+  "background_color": "#667eea",
+  "theme_color": "#667eea",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgdmlld0JveD0iMCAwIDE5MiAxOTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxOTIiIGhlaWdodD0iMTkyIiByeD0iMjQiIGZpbGw9InVybCgjZ3JhZGllbnQwX2xpbmVhcl8xXzEpIi8+CjxwYXRoIGQ9Ik05NiA0OEM3NC4zNCA0OCA1NyA2NS4zNCA1NyA4N1YxMDVDNTcgMTI2LjY2IDc0LjM0IDE0NCA5NiAxNDRDMTE3LjY2IDE0NCAxMzUgMTI2LjY2IDEzNSAxMDVWODdDMTM1IDY1LjM0IDExNy42NiA0OCA5NiA0OFoiIGZpbGw9IndoaXRlIiBmaWxsLW9wYWNpdHk9IjAuMiIvPgo8cGF0aCBkPSJNOTYgNjBDODAuNTQgNjAgNjggNzIuNTQgNjggODhWMTA0QzY4IDExOS40NiA4MC41NCAxMzIgOTYgMTMyQzExMS40NiAxMzIgMTI0IDExOS40NiAxMjQgMTA0Vjg4QzEyNCA3Mi41NCAxMTEuNDYgNjAgOTYgNjBaIiBmaWxsPSJ3aGl0ZSIvPgo8ZGVmcz4KPGxpbmVhckdyYWRpZW50IGlkPSJncmFkaWVudDBfbGluZWFyXzFfMSIgeDE9IjAiIHkxPSIwIiB4Mj0iMTkyIiB5Mj0iMTkyIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CjxzdG9wIHN0b3AtY29sb3I9IiM2NjdlZWEiLz4KPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNzY0YmEyIi8+CjwvbGluZWFyR3JhZGllbnQ+CjwvZGVmcz4KPHN2Zz4K",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgdmlld0JveD0iMCAwIDUxMiA1MTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iNjQiIGZpbGw9InVybCgjZ3JhZGllbnQwX2xpbmVhcl8xXzEpIi8+CjxwYXRoIGQ9Ik0yNTYgMTI4QzE5OC45MSAxMjggMTUyIDE3NC45MSAxNTIgMjMyVjI4MEMxNTIgMzM3LjA5IDE5OC45MSAzODQgMjU2IDM4NEMzMTMuMDkgMzg0IDM2MCAzMzcuMDkgMzYwIDI4MFYyMzJDMzYwIDE3NC45MSAzMTMuMDkgMTI4IDI1NiAxMjhaIiBmaWxsPSJ3aGl0ZSIgZmlsbC1vcGFjaXR5PSIwLjIiLz4KPHBhdGggZD0iTTI1NiAxNjBDMjE0Ljc4IDE2MCA4MCAyMDQuNzggMTgwIDI0NlYyNjZDMTgwIDMwNy4yMiAyMTQuNzggMzUyIDI1NiAzNTJDMjk3LjIyIDM1MiAzMzIgMzA3LjIyIDMzMiAyNjZWMjQ2QzMzMiAyMDQuNzggMjk3LjIyIDE2MCAyNTYgMTYwWiIgZmlsbD0id2hpdGUiLz4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0iZ3JhZGllbnQwX2xpbmVhcl8xXzEiIHgxPSIwIiB5MT0iMCIgeDI9IjUxMiIgeTI9IjUxMiIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgo8c3RvcCBzdG9wLWNvbG9yPSIjNjY3ZWVhIi8+CjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzc2NGJhMiIvPgo8L2xpbmVhckdyYWRpZW50Pgo8L2RlZnM+Cjwvc3ZnPgo=",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

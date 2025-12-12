@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>管道重量计算器</title>
+    
+    <!-- PWA 配置 -->
+    <meta name="theme-color" content="#667eea">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="管道计算器">
+    <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgdmlld0JveD0iMCAwIDE5MiAxOTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxOTIiIGhlaWdodD0iMTkyIiByeD0iMjQiIGZpbGw9InVybCgjZ3JhZGllbnQwX2xpbmVhcl8xXzEpIi8+CjxwYXRoIGQ9Ik05NiA0OEM3NC4zNCA0OCA1NyA2NS4zNCA1NyA4N1YxMDVDNTcgMTI2LjY2IDc0LjM0IDE0NCA5NiAxNDRDMTE3LjY2IDE0NCAxMzUgMTI2LjY2IDEzNSAxMDVWODdDMTM1IDY1LjM0IDExNy42NiA0OCA5NiA0OFoiIGZpbGw9IndoaXRlIiBmaWxsLW9wYWNpdHk9IjAuMiIvPgo8cGF0aCBkPSJNOTYgNjBDODAuNTQgNjAgNjggNzIuNTQgNjggODhWMTA0QzY4IDExOS40NiA4MC41NCAxMzIgOTYgMTMyQzExMS40NiAxMzIgMTI0IDExOS40NiAxMjQgMTA0Vjg4QzEyNCA3Mi41NCAxMTEuNDYgNjAgOTYgNjBaIiBmaWxsPSJ3aGl0ZSIvPgo8ZGVmcz4KPGxpbmVhckdyYWRpZW50IGlkPSJncmFkaWVudDBfbGluZWFyXzFfMSIgeDE9IjAiIHkxPSIwIiB4Mj0iMTkyIiB5Mj0iMTkyIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CjxzdG9wIHN0b3AtY29sb3I9IiM2NjdlZWEiLz4KPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNzY0YmEyIi8+CjwvbGluZWFyR3JhZGllbnQ+CjwvZGVmcz4KPHN2Zz4K">
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- 图标 -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNCIgZmlsbD0idXJsKCNncmFkaWVudDBfbGluZWFyXzFfMSkiLz4KPHBhdGggZD0iTTE2IDhDMTIuNjkgOCA5LjUgMTEuMDYgOS41IDE0LjVWMTcuNUM5LjUgMjAuOTQgMTIuNjkgMjQgMTYgMjRDMTkuMzEgMjQgMjIuNSAyMC45NCAyMi41IDE3LjVWMTQuNUMyMi41IDExLjA2IDE5LjMxIDggMTYgOFoiIGZpbGw9IndoaXRlIiBmaWxsLW9wYWNpdHk9IjAuMiIvPgo8cGF0aCBkPSJNMTYgMTBDMTMuNzkgMTAgMTEuNSAxMi4wOSAxMS41IDE0LjVWMTcuNUMxMS41IDE5LjkxIDEzLjc5IDIyIDE2IDIyQzE4LjIxIDIyIDIwLjUgMTkuOTEgMjAuNSAxNy41VjE0LjVDMjAuNSAxMi4wOSAxOC4yMSAxMCAxNiAxMFoiIGZpbGw9IndoaXRlIi8+CjxkZWZzPgo8bGluZWFyR3JhZGllbnQgaWQ9ImdyYWRpZW50MF9saW5lYXJfMV8xIiB4MT0iMCIgeTE9IjAiIHgyPSIzMiIgeTI9IjMyIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CjxzdG9wIHN0b3AtY29sb3I9IiM2NjdlZWEiLz4KPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNzY0YmEyIi8+CjwvbGluZWFyR3JhZGllbnQ+CjwvZGVmcz4KPHN2Zz4K">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 10px;
+            overflow-x: hidden;
+        }
+
+        .calculator {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            padding: 20px;
+            max-width: 100%;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 22px;
+            font-weight: 600;
+        }
+
+        .input-section {
+            margin-bottom: 20px;
+        }
+
+        .input-row {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .input-group {
+            flex: 1;
+            position: relative;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            color: #555;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px 12px;
+            border: 2px solid #e1e5e9;
+            border-radius: 12px;
+            font-size: 16px;
+            background: #fafbfc;
+            transition: all 0.3s ease;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .unit {
+            color: #888;
+            font-size: 12px;
+            font-weight: normal;
+        }
+
+        .calculate-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 16px rgba(102, 126, 234, 0.3);
+        }
+
+        .calculate-btn:active {
+            transform: translateY(1px);
+            box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+        }
+
+        .results {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 16px;
+            border: 1px solid #dee2e6;
+        }
+
+        .auto-copy-notice {
+            background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+            border: 1px solid #b8dacc;
+            color: #155724;
+            padding: 12px;
+            border-radius: 12px;
+            margin-bottom: 16px;
+            font-size: 14px;
+            text-align: center;
+            opacity: 0;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .auto-copy-notice.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .result-item {
+            background: white;
+            padding: 14px;
+            border-radius: 12px;
+            border-left: 4px solid #667eea;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .result-label {
+            color: #666;
+            font-size: 12px;
+            margin-bottom: 4px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .result-value {
+            color: #333;
+            font-weight: 600;
+            font-size: 15px;
+            word-break: break-all;
+        }
+
+        .price-highlight {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 18px;
+            border-radius: 12px;
+            border: none;
+            box-shadow: 0 4px 16px rgba(102, 126, 234, 0.3);
+        }
+
+        .price-highlight .result-label {
+            color: rgba(255,255,255,0.8);
+            font-size: 13px;
+        }
+
+        .price-highlight .result-value {
+            color: white;
+            font-size: 20px;
+            font-weight: 700;
+            margin-top: 4px;
+        }
+
+        .copy-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 8px;
+        }
+
+        .copy-btn {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            border: none;
+            padding: 12px 8px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(40, 167, 69, 0.3);
+        }
+
+        .copy-btn:active {
+            transform: translateY(1px);
+            box-shadow: 0 1px 4px rgba(40, 167, 69, 0.3);
+        }
+
+        .copy-btn.copied {
+            background: linear-gradient(135deg, #6c757d 0%, #5a6268 100%);
+            box-shadow: 0 2px 8px rgba(108, 117, 125, 0.3);
+        }
+
+        .formula {
+            background: linear-gradient(135deg, #e8f4f8 0%, #d1ecf1 100%);
+            border-left: 4px solid #667eea;
+            padding: 14px;
+            border-radius: 0 12px 12px 0;
+            margin-top: 16px;
+        }
+
+        .formula-title {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .formula-text {
+            color: #666;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        /* 手机端专用优化 */
+        @media (max-width: 480px) {
+            body {
+                padding: 8px;
+            }
+            
+            .calculator {
+                padding: 16px;
+                border-radius: 12px;
+            }
+            
+            h1 {
+                font-size: 20px;
+                margin-bottom: 16px;
+            }
+            
+            .input-row {
+                flex-direction: column;
+                gap: 12px;
+                margin-bottom: 12px;
+            }
+            
+            input {
+                padding: 16px 14px;
+                font-size: 16px;
+            }
+            
+            .calculate-btn {
+                padding: 18px;
+                font-size: 17px;
+                margin-bottom: 16px;
+            }
+            
+            .results-grid {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+            
+            .result-item {
+                padding: 12px;
+            }
+            
+            .price-highlight {
+                padding: 16px;
+            }
+            
+            .copy-buttons {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+            
+            .copy-btn {
+                padding: 14px;
+                font-size: 14px;
+            }
+        }
+
+        /* 超小屏幕优化 */
+        @media (max-width: 360px) {
+            .calculator {
+                padding: 12px;
+            }
+            
+            h1 {
+                font-size: 18px;
+            }
+            
+            input {
+                padding: 14px 12px;
+            }
+            
+            .calculate-btn {
+                padding: 16px;
+                font-size: 16px;
+            }
+        }
+
+        /* 横屏优化 */
+        @media (max-height: 600px) and (orientation: landscape) {
+            body {
+                padding: 5px;
+            }
+            
+            .calculator {
+                padding: 12px;
+                max-height: 95vh;
+                overflow-y: auto;
+            }
+            
+            h1 {
+                font-size: 18px;
+                margin-bottom: 12px;
+            }
+            
+            .input-row {
+                margin-bottom: 10px;
+            }
+            
+            .calculate-btn {
+                padding: 12px;
+                margin-bottom: 12px;
+            }
+            
+            .results {
+                padding: 12px;
+                margin-bottom: 12px;
+            }
+            
+            .formula {
+                padding: 10px;
+                margin-top: 10px;
+            }
+        }
+
+        /* 触摸优化 */
+        .copy-btn, .calculate-btn {
+            min-height: 44px;
+            touch-action: manipulation;
+        }
+
+        /* iOS Safari 优化 */
+        @supports (-webkit-touch-callout: none) {
+            input {
+                -webkit-appearance: none;
+                border-radius: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator">
+        <h1>🔧 管道重量计算器</h1>
+        
+        <div class="input-section">
+            <div class="input-row">
+                <div class="input-group">
+                    <label for="outerDiameter">外径 <span class="unit">(mm)</span></label>
+                    <input type="number" id="outerDiameter" placeholder="外径" step="0.1" inputmode="decimal">
+                </div>
+                <div class="input-group">
+                    <label for="wallThickness">壁厚 <span class="unit">(mm)</span></label>
+                    <input type="number" id="wallThickness" placeholder="壁厚" step="0.1" inputmode="decimal">
+                </div>
+            </div>
+
+            <div class="input-row">
+                <div class="input-group">
+                    <label for="density">密度 <span class="unit">(吨/m³)</span></label>
+                    <input type="number" id="density" placeholder="如：7.85" step="0.01" inputmode="decimal">
+                </div>
+                <div class="input-group">
+                    <label for="pricePerTon">单价 <span class="unit">(百元/吨)</span></label>
+                    <input type="number" id="pricePerTon" placeholder="如：45" step="0.1" inputmode="decimal">
+                </div>
+            </div>
+        </div>
+
+        <button class="calculate-btn" onclick="calculatePipe()">计算重量和价格</button>
+
+        <div id="results" class="results" style="display: none;">
+            <div id="autoCopyNotice" class="auto-copy-notice">
+                📋 价格已自动复制到剪贴板
+            </div>
+            
+            <div class="results-grid">
+                <div class="result-item">
+                    <div class="result-label">内径</div>
+                    <div class="result-value" id="innerDiameter">-</div>
+                </div>
+                <div class="result-item">
+                    <div class="result-label">截面积</div>
+                    <div class="result-value" id="crossSection">-</div>
+                </div>
+                <div class="result-item">
+                    <div class="result-label">每米重量</div>
+                    <div class="result-value" id="weightPerMeter">-</div>
+                </div>
+                <div class="result-item price-highlight">
+                    <div class="result-label">每米价格</div>
+                    <div class="result-value" id="pricePerMeter">-</div>
+                </div>
+            </div>
+            
+            <div class="copy-buttons">
+                <button class="copy-btn" onclick="copyWeight()">📋 重量</button>
+                <button class="copy-btn" onclick="copyPrice()">💰 价格</button>
+                <button class="copy-btn" onclick="copyAll()">📄 全部</button>
+            </div>
+        </div>
+
+        <div class="formula">
+            <div class="formula-title">计算公式</div>
+            <div class="formula-text">
+                重量 = π×(外径²-内径²)/4×密度×长度<br>
+                内径 = 外径-2×壁厚 | 价格 = 重量×单价×100
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentResults = {};
+
+        function calculatePipe() {
+            const outerDiameter = parseFloat(document.getElementById('outerDiameter').value);
+            const wallThickness = parseFloat(document.getElementById('wallThickness').value);
+            const density = parseFloat(document.getElementById('density').value);
+            const pricePerTon = parseFloat(document.getElementById('pricePerTon').value);
+
+            if (!outerDiameter || !wallThickness || !density) {
+                alert('请填写完整的管道参数（外径、壁厚、密度）');
+                return;
+            }
+
+            if (wallThickness >= outerDiameter / 2) {
+                alert('壁厚不能大于等于外径的一半');
+                return;
+            }
+
+            const innerDiameter = outerDiameter - 2 * wallThickness;
+            const outerArea = Math.PI * Math.pow(outerDiameter / 2, 2);
+            const innerArea = Math.PI * Math.pow(innerDiameter / 2, 2);
+            const crossSectionArea = outerArea - innerArea;
+            const weightPerMeter = (crossSectionArea / 1000000) * density * 1000;
+
+            let pricePerMeter = 0;
+            if (pricePerTon > 0) {
+                pricePerMeter = (weightPerMeter / 1000) * pricePerTon * 100;
+            }
+
+            currentResults = {
+                innerDiameter: innerDiameter.toFixed(2),
+                crossSection: crossSectionArea.toFixed(2),
+                weight: weightPerMeter.toFixed(3),
+                price: pricePerMeter > 0 ? pricePerMeter.toFixed(2) : '0.00',
+                outerDiameter: outerDiameter,
+                wallThickness: wallThickness,
+                density: density
+            };
+
+            document.getElementById('innerDiameter').textContent = currentResults.innerDiameter + ' mm';
+            document.getElementById('crossSection').textContent = currentResults.crossSection + ' mm²';
+            document.getElementById('weightPerMeter').textContent = currentResults.weight + ' kg/m';
+            
+            if (pricePerTon > 0) {
+                document.getElementById('pricePerMeter').textContent = currentResults.price + ' 元/m';
+                autoCopyPrice();
+            } else {
+                document.getElementById('pricePerMeter').textContent = '请输入材料单价';
+            }
+
+            document.getElementById('results').style.display = 'block';
+        }
+
+        function autoCopyPrice() {
+            const priceText = currentResults.price;
+            
+            navigator.clipboard.writeText(priceText).then(function() {
+                showAutoCopyNotice();
+            }).catch(function(err) {
+                const textArea = document.createElement('textarea');
+                textArea.value = priceText;
+                textArea.style.position = 'fixed';
+                textArea.style.left = '-999999px';
+                textArea.style.top = '-999999px';
+                document.body.appendChild(textArea);
+                textArea.focus();
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                showAutoCopyNotice();
+            });
+        }
+
+        function showAutoCopyNotice() {
+            const notice = document.getElementById('autoCopyNotice');
+            notice.classList.add('show');
+            
+            setTimeout(function() {
+                notice.classList.remove('show');
+            }, 3000);
+        }
+
+        function copyWeight() {
+            const text = `${currentResults.weight}`;
+            copyToClipboard(text, event.target);
+        }
+
+        function copyPrice() {
+            const text = `${currentResults.price}`;
+            copyToClipboard(text, event.target);
+        }
+
+        function copyAll() {
+            const text = `外径${currentResults.outerDiameter}mm 壁厚${currentResults.wallThickness}mm 内径${currentResults.innerDiameter}mm 重量${currentResults.weight}kg/m 价格${currentResults.price}元/m`;
+            copyToClipboard(text, event.target);
+        }
+
+        function copyToClipboard(text, button) {
+            navigator.clipboard.writeText(text).then(function() {
+                const originalText = button.textContent;
+                button.textContent = '✅ 已复制';
+                button.classList.add('copied');
+                
+                setTimeout(function() {
+                    button.textContent = originalText;
+                    button.classList.remove('copied');
+                }, 2000);
+            }).catch(function(err) {
+                const textArea = document.createElement('textarea');
+                textArea.value = text;
+                textArea.style.position = 'fixed';
+                textArea.style.left = '-999999px';
+                textArea.style.top = '-999999px';
+                document.body.appendChild(textArea);
+                textArea.focus();
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                
+                const originalText = button.textContent;
+                button.textContent = '✅ 已复制';
+                button.classList.add('copied');
+                
+                setTimeout(function() {
+                    button.textContent = originalText;
+                    button.classList.remove('copied');
+                }, 2000);
+            });
+        }
+
+        document.addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                calculatePipe();
+            }
+        });
+
+        const commonMaterials = {
+            '碳钢': 7.85,
+            '不锈钢': 7.93,
+            '铝合金': 2.70,
+            '铜': 8.96,
+            'PVC': 1.40
+        };
+
+        document.getElementById('density').addEventListener('focus', function() {
+            if (!this.value) {
+                const materialHint = Object.entries(commonMaterials)
+                    .map(([name, density]) => `${name}: ${density}`)
+                    .join(', ');
+                this.placeholder = `常用材料密度 - ${materialHint}`;
+            }
+        });
+
+        // 防止双击缩放
+        let lastTouchEnd = 0;
+        document.addEventListener('touchend', function (event) {
+            const now = (new Date()).getTime();
+            if (now - lastTouchEnd <= 300) {
+                event.preventDefault();
+            }
+            lastTouchEnd = now;
+        }, false);
+
+        // 注册 Service Worker (PWA支持)
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                navigator.serviceWorker.register('sw.js')
+                    .then(function(registration) {
+                        console.log('SW registered: ', registration);
+                    })
+                    .catch(function(registrationError) {
+                        console.log('SW registration failed: ', registrationError);
+                    });
+            });
+        }
+    </script>
+</body>
+</html>
